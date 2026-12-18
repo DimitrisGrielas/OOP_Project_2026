@@ -7,16 +7,97 @@
 //We don't need a bare world object class object, thus we declare it as an abstract class
 class WorldObject
 {
-	virtual void print() = 0;
+	//
+	//
+	//REMEMBER TO LATER CONSIDER ADDING DIRECTLY THE POSITION OF A WORLD OBJECT
+	//AS A DATA MEMBER OF OUR WORLD OBJECTS !!!!!!
+	//
+	//
+	
+	virtual void print() = 0;	//We declare this print method just to make WorldObject abstract, it's of no farther use
 
 	protected:
 		std::string ID;
 		char glyph;
 }
 
+//We also use an abstract class MovingObjects as a template for our actual moving object classes so we don't have to repeat
+//speed and direction as data members in each subclass
+class MovingObject : public WorldObject
+{
+	virtual void print() = 0;	//Same with the print of WorldObject
+
+	protected:
+		unsigned int speed;
+		char direction;
+}
+
+class ParkedCar : public WorldObject
+{
+	public:
+
+		ParkedCar(const unsigned int& num)
+			: ID("ParkedCar" + std::to_string(num)), glyph('P')
+		{
+			std::cout<<"A new parked car was just created!"<<std::endl;
+		}
+}
+
+//Do we really need this? Isn't glyph enough to determine traffic signs even if we later add more?
+class TrafficSign : public WorldObject
+{
+	virtual void print() = 0;
+
+	protected:
+		std::string sign;
+}
+//////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-unsigned int world_object_count = 0;
+class StopSign : public TrafficSign
+{
+	public:
+
+		StopSign(const unsigned int& num)
+			: ID("StopSign" + std::to_string(num)), glyph('S'), sign("STOP")
+		{
+			std::cout<<"A new stop sign was just created!"<<std::endl;
+		}
+}
+
+class TrafficLight : public WorldObject
+{
+	private:
+		char light	//We will use the characters R, Y and G for the lights RED, YELLOW and GREEN
+	
+	public:
+
+		TrafficLight(const unsigned int& num)
+			: ID("TrafficLight" + std::to_string(num)), glyph('R')
+		{
+			std::cout<<"A new traffic light was just created!"<<std::endl;
+		}
+
+		void update_status()
+		{
+			//
+			//We might update this to add here the mechanism for the ticks per light color
+			//
+
+			if(this->light == 'R')
+			{
+				this->light = 'G';
+			}
+			else if(this->light == 'G')
+			{
+				this->light = 'Y';
+			}
+			else if(this->light == 'Y')
+			{
+				this->light = 'R';
+			}
+		}
+}
 
 class GridCell
 {
